@@ -1,0 +1,65 @@
+{
+  "product_name": "ConnectDrive TCU v3",
+  "supplier": "Acme Automotive Electronics",
+  "component_type": "Telematics Control Unit (TCU)",
+  "description": "Cellular-connected telematics unit providing remote services (lock/unlock, locate, remote start), OTA updates, and a Wi-Fi hotspot. Bridges the connectivity domain to the in-vehicle CAN/Automotive-Ethernet backbone via the central gateway.",
+  "external_interfaces": [
+    "Cellular (4G/5G)",
+    "Wi-Fi",
+    "Bluetooth / BLE",
+    "GNSS / GPS",
+    "USB"
+  ],
+  "in_vehicle_networks": [
+    "CAN",
+    "CAN-FD",
+    "Automotive Ethernet (100/1000BASE-T1)"
+  ],
+  "protocols": [
+    "UDS (ISO 14229)",
+    "DoIP (ISO 13400)",
+    "SOME/IP",
+    "TLS / HTTPS (backend)"
+  ],
+  "debug_interfaces": [
+    "JTAG",
+    "UART / Serial Console",
+    "Exposed Test Points"
+  ],
+  "software_platforms": [
+    "Embedded Linux",
+    "AUTOSAR Adaptive"
+  ],
+  "security_mechanisms": [
+    "Secure Boot / Chain of Trust",
+    "HSM / SHE (hardware security module)",
+    "SecOC (Secure Onboard Communication)",
+    "UDS Security Access (0x27) / Authentication (0x29)"
+  ],
+  "backend_components": [
+    "OTA Update Server",
+    "Telematics / Connected-Car Cloud",
+    "Mobile Companion App",
+    "REST/GraphQL APIs"
+  ],
+  "test_access_level": "Grey box",
+  "test_environment": [
+    "Component on bench",
+    "Backend/cloud (remote)"
+  ],
+  "physical_access": true,
+  "assets_provided": [
+    "Firmware images",
+    "Schematics / board files",
+    "Diagnostic specifications (ODX/CDD)",
+    "API documentation",
+    "Sample hardware units"
+  ],
+  "compliance_targets": [
+    "ISO/SAE 21434",
+    "UNECE R155 (CSMS)",
+    "UNECE R156 (SUMS)"
+  ],
+  "safety_critical": true,
+  "sample_units": 3
+}

@@ -1,0 +1,7 @@
+# Core tool runs on the Python standard library only — no install needed for
+# the rules engine, CLI, document rendering, OR the AI refinement layer (the
+# LLM client uses stdlib HTTP and works against any Anthropic/OpenAI-compatible
+# endpoint, including internal gateways — configured via SCOPE_LLM_* env vars).
+
+# Optional: local web UI (intake form). Install to use app.py.
+streamlit>=1.33

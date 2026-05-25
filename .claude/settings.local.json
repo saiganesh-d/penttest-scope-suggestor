@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pip --version)",
+      "Bash(python tests/test_rules_engine.py)",
+      "Bash(python -m scope_suggestor.cli samples/sample_profile.json -o samples/sample_scope.md)",
+      "Bash(python -c \"import io,sys; sys.stdout=io.TextIOWrapper\\(sys.stdout.buffer,encoding='utf-8'\\); txt=open\\('samples/sample_scope.md',encoding='utf-8'\\).read\\(\\); idx=txt.find\\('## 11.'\\); print\\(txt[idx:idx+2200]\\)\")",
+      "Bash(python -c \"import os; os.environ.pop\\('ANTHROPIC_API_KEY',None\\); from scope_suggestor.models import SystemProfile; from scope_suggestor.rules_engine import build_scope; from scope_suggestor.ai_refiner import refine; d=build_scope\\(SystemProfile\\(in_vehicle_networks=['CAN']\\)\\); r=refine\\(d\\); print\\('ok=',r.ok,'| reason=',r.reason,'| ai_enabled=',d.ai_enabled\\)\")",
+      "Bash(python -c \"import os; [os.environ.pop\\(k,None\\) for k in list\\(os.environ\\) if k.startswith\\(\\('SCOPE_LLM','ANTHROPIC','OPENAI','GITHUB'\\)\\)]; from scope_suggestor.ai_refiner import is_available, provider_summary; print\\('available:', is_available\\(\\), '|', provider_summary\\(\\)\\)\")",
+      "Bash(python -c \"import os; os.environ['SCOPE_LLM_PROVIDER']='openai'; os.environ['SCOPE_LLM_BASE_URL']='https://nexus.example.com/openai/v1'; os.environ['SCOPE_LLM_MODEL']='nexus-gpt-4o'; os.environ['SCOPE_LLM_API_KEY']='dummy'; from scope_suggestor import llm_client; c=llm_client.LLMConfig.from_env\\(\\); print\\('url   :', c.url\\); print\\('auth  :', list\\(llm_client._auth_headers\\(c\\)\\)[0]\\); print\\('desc  :', c.describe\\(\\)\\)\")",
+      "Bash(python -c ' *)"
+    ]
+  }
+}
